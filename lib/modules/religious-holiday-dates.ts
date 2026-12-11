@@ -1,0 +1,148 @@
+// Read from the official sources listed in `SOURCES` (lib/modules/sources.ts), as
+// docs/UPDATING.md describes. Every row matches its source word for word; a row changes only
+// together with its source.
+
+import type { ReligiousHolidayDate } from "../types";
+import { freezeRows } from "../helpers/freeze-rows.helper";
+
+/**
+ * The first day of every Ramazan Bayramı (1 Şevval) and Kurban Bayramı (10 Zilhicce) from 1981
+ * to 2035, as the Presidency of Religious Affairs (Diyanet) lists them in "1900-2035 Dini Günler".
+ * Three years hold two of one feast: 2000 and 2033 (Ramazan), 2006 (Kurban).
+ */
+const FIRST_DAYS: readonly (readonly [
+  ReligiousHolidayDate["feast"],
+  string,
+])[] = [
+  ["ramazan", "1981-08-01"],
+  ["kurban", "1981-10-08"],
+  ["ramazan", "1982-07-22"],
+  ["kurban", "1982-09-27"],
+  ["ramazan", "1983-07-12"],
+  ["kurban", "1983-09-17"],
+  ["ramazan", "1984-06-30"],
+  ["kurban", "1984-09-06"],
+  ["ramazan", "1985-06-20"],
+  ["kurban", "1985-08-26"],
+  ["ramazan", "1986-06-09"],
+  ["kurban", "1986-08-16"],
+  ["ramazan", "1987-05-29"],
+  ["kurban", "1987-08-05"],
+  ["ramazan", "1988-05-17"],
+  ["kurban", "1988-07-24"],
+  ["ramazan", "1989-05-06"],
+  ["kurban", "1989-07-13"],
+  ["ramazan", "1990-04-26"],
+  ["kurban", "1990-07-03"],
+  ["ramazan", "1991-04-16"],
+  ["kurban", "1991-06-23"],
+  ["ramazan", "1992-04-04"],
+  ["kurban", "1992-06-11"],
+  ["ramazan", "1993-03-24"],
+  ["kurban", "1993-06-01"],
+  ["ramazan", "1994-03-13"],
+  ["kurban", "1994-05-21"],
+  ["ramazan", "1995-03-03"],
+  ["kurban", "1995-05-10"],
+  ["ramazan", "1996-02-20"],
+  ["kurban", "1996-04-28"],
+  ["ramazan", "1997-02-09"],
+  ["kurban", "1997-04-18"],
+  ["ramazan", "1998-01-29"],
+  ["kurban", "1998-04-07"],
+  ["ramazan", "1999-01-19"],
+  ["kurban", "1999-03-28"],
+  ["ramazan", "2000-01-08"],
+  ["kurban", "2000-03-16"],
+  ["ramazan", "2000-12-27"],
+  ["kurban", "2001-03-05"],
+  ["ramazan", "2001-12-16"],
+  ["kurban", "2002-02-22"],
+  ["ramazan", "2002-12-05"],
+  ["kurban", "2003-02-11"],
+  ["ramazan", "2003-11-25"],
+  ["kurban", "2004-02-01"],
+  ["ramazan", "2004-11-14"],
+  ["kurban", "2005-01-20"],
+  ["ramazan", "2005-11-03"],
+  ["kurban", "2006-01-10"],
+  ["ramazan", "2006-10-23"],
+  ["kurban", "2006-12-31"],
+  ["ramazan", "2007-10-12"],
+  ["kurban", "2007-12-20"],
+  ["ramazan", "2008-09-30"],
+  ["kurban", "2008-12-08"],
+  ["ramazan", "2009-09-20"],
+  ["kurban", "2009-11-27"],
+  ["ramazan", "2010-09-09"],
+  ["kurban", "2010-11-16"],
+  ["ramazan", "2011-08-30"],
+  ["kurban", "2011-11-06"],
+  ["ramazan", "2012-08-19"],
+  ["kurban", "2012-10-25"],
+  ["ramazan", "2013-08-08"],
+  ["kurban", "2013-10-15"],
+  ["ramazan", "2014-07-28"],
+  ["kurban", "2014-10-04"],
+  ["ramazan", "2015-07-17"],
+  ["kurban", "2015-09-24"],
+  ["ramazan", "2016-07-05"],
+  ["kurban", "2016-09-12"],
+  ["ramazan", "2017-06-25"],
+  ["kurban", "2017-09-01"],
+  ["ramazan", "2018-06-15"],
+  ["kurban", "2018-08-21"],
+  ["ramazan", "2019-06-04"],
+  ["kurban", "2019-08-11"],
+  ["ramazan", "2020-05-24"],
+  ["kurban", "2020-07-31"],
+  ["ramazan", "2021-05-13"],
+  ["kurban", "2021-07-20"],
+  ["ramazan", "2022-05-02"],
+  ["kurban", "2022-07-09"],
+  ["ramazan", "2023-04-21"],
+  ["kurban", "2023-06-28"],
+  ["ramazan", "2024-04-10"],
+  ["kurban", "2024-06-16"],
+  ["ramazan", "2025-03-30"],
+  ["kurban", "2025-06-06"],
+  ["ramazan", "2026-03-20"],
+  ["kurban", "2026-05-27"],
+  ["ramazan", "2027-03-09"],
+  ["kurban", "2027-05-16"],
+  ["ramazan", "2028-02-26"],
+  ["kurban", "2028-05-05"],
+  ["ramazan", "2029-02-14"],
+  ["kurban", "2029-04-24"],
+  ["ramazan", "2030-02-04"],
+  ["kurban", "2030-04-13"],
+  ["ramazan", "2031-01-24"],
+  ["kurban", "2031-04-02"],
+  ["ramazan", "2032-01-14"],
+  ["kurban", "2032-03-22"],
+  ["ramazan", "2033-01-02"],
+  ["kurban", "2033-03-11"],
+  ["ramazan", "2033-12-23"],
+  ["kurban", "2034-03-01"],
+  ["ramazan", "2034-12-12"],
+  ["kurban", "2035-02-18"],
+  ["ramazan", "2035-12-01"],
+];
+
+const buildDates = (): readonly ReligiousHolidayDate[] =>
+  freezeRows(
+    FIRST_DAYS.map(([feast, firstDay]) => ({
+      // A year can hold two of one feast, so the feast and its first day are the code.
+      code: `${feast}-${firstDay}`,
+      feast,
+      firstDay,
+      validFrom: null,
+      validTo: null,
+    }))
+  );
+
+/** Diyanet's first days as reference rows: `code`, `feast`, `firstDay`, no validity span. */
+const RELIGIOUS_HOLIDAY_DATES: readonly ReligiousHolidayDate[] =
+  /* @__PURE__ */ buildDates();
+
+export default RELIGIOUS_HOLIDAY_DATES;

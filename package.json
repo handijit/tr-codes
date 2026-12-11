@@ -1,0 +1,104 @@
+{
+  "name": "@handijitcom/tr-codes",
+  "version": "1.0.0",
+  "description": "Türkiye's official code tables, dated and sourced: GİB's unit, tax type, exemption, withholding and scenario codes from the UBL-TR code list, the country and payment means codes GİB accepts, ISO 4217 currencies with minor units, the 973 districts per province, the public-holiday calendar of Law 2429 with Diyanet's feast days and business-day arithmetic, and the dated statutory deadlines: the commercial invoice's response period and the e-Defter berat upload deadlines.",
+  "author": "Ahmet ilhan <ahmetilhan.dev@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/handijit/tr-codes.git"
+  },
+  "homepage": "https://github.com/handijit/tr-codes#readme",
+  "bugs": {
+    "url": "https://github.com/handijit/tr-codes/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./build/index.cjs",
+  "module": "./build/index.mjs",
+  "types": "./build/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./build/index.d.mts",
+        "default": "./build/index.mjs"
+      },
+      "require": {
+        "types": "./build/index.d.ts",
+        "default": "./build/index.cjs"
+      },
+      "default": "./build/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "build",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "prettier": "@handijitcom/config/prettier",
+  "scripts": {
+    "build": "sh ./scripts/prod-build.sh",
+    "dev": "sh ./scripts/dev-build.sh",
+    "lint": "eslint . --max-warnings 0 && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
+    "test": "vitest run --coverage",
+    "size": "node ./scripts/report-size.mjs",
+    "verify:build": "node ./scripts/verify-build.mjs",
+    "lint:package": "publint && attw --pack .",
+    "test:smoke": "sh ./scripts/smoke-test.sh",
+    "verify": "npm run lint && npm run typecheck && npm run test && npm run build && npm run verify:build && npm run size && npm run lint:package && npm run test:smoke",
+    "prepublishOnly": "npm run verify"
+  },
+  "keywords": [
+    "turkey",
+    "turkish",
+    "gib",
+    "ubl-tr",
+    "e-fatura",
+    "unit-codes",
+    "tax-exemption",
+    "withholding",
+    "tevkifat",
+    "iso-4217",
+    "country-codes",
+    "payment-means",
+    "currency",
+    "districts",
+    "public-holidays",
+    "business-days",
+    "e-defter",
+    "berat",
+    "statutory-deadlines",
+    "handijit"
+  ],
+  "peerDependencies": {
+    "@handijitcom/date": "^1.0.0",
+    "@handijitcom/tr": "^1.1.0"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@handijitcom/config": "^1.0.1",
+    "@handijitcom/date": "^1.0.0",
+    "@handijitcom/tr": "^1.1.0",
+    "@rollup/plugin-typescript": "^12.3.0",
+    "@types/node": "^26.2.0",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "@vitest/coverage-v8": "^5.1.0",
+    "eslint": "^10.14.0",
+    "prettier": "^3.9.10",
+    "publint": "^0.3.25",
+    "rollup": "^4.62.4",
+    "rollup-plugin-dts": "^6.5.1",
+    "tslib": "^2.8.1",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "vitest": "^5.1.0"
+  }
+}
