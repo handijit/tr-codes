@@ -165,9 +165,9 @@ could fill them; they wait for one rather than being guessed.
 ### Lookups
 
 - `findCode(table, code)` → the row with that code, or `null`, in any table of the package.
-  Codes are compared by the data contract's key (§8.4): case, Turkish letters, the accents of
-  U+0300 to U+036F, surrounding space and runs of inner space are ignored (a combining mark of
-  another script is kept: `"क"` does not find `"क़"`), so
+  Codes are compared by the data contract's key (§8.4, the same as `uniqueKey` of
+  `@handijitcom/data`): case, Turkish letters, accents, surrounding space and runs of inner space
+  are ignored, so
   `"34-şile"`, `"34-ŞİLE"` and `"34-sile"` all find `"34-ŞİLE"`, `"55-19  mayıs"` with a doubled,
   tab or non-breaking space finds `"55-19 MAYIS"`, and a code typed by a user or read from a
   file is found. A package table is indexed on its first lookup, so later lookups take one key.

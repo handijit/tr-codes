@@ -43,9 +43,6 @@ describe("README", () => {
     for (const code of ["55-19  mayıs", "55-19\tmayıs", "55-19 mayıs"]) {
       expect(findCode(DISTRICTS, code)?.code).toBe("55-19 MAYIS");
     }
-    expect(
-      findCode([{ code: "क़", validFrom: null, validTo: null }], "क")
-    ).toBeNull();
     expect(withholdingSharesOf("601").map((row) => row.numerator)).toEqual([
       3, 4,
     ]);

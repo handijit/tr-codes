@@ -19,10 +19,11 @@ signatures and results are 0.4.3's apart from the fixes below;
 - **Renamed** to `@handijitcom/tr-codes`.
 - **Peers:** `@handijit/tr` gives way to `@handijitcom/tr` ^1.1.0 (letter folding, plate codes)
   and `@handijitcom/date` ^1.0.0 (`addDays`, `daysBetween`, `getDaysInMonth`, `getIsoWeekday`).
-  The date functions answer exactly as 0.4.3's did. `foldTurkish` drops every combining mark,
-  where `foldText` dropped only those of U+0300 to U+036F, so the data contract key folds the text
-  around any other mark and keeps it: `findCode` and `findDistrict` find what they found before,
-  and `"क"` still does not find `"क़"`. `provinceByPlate` answers `undefined` for a plate code of
+  The date functions answer exactly as 0.4.3's did. The data contract key is now
+  `uniqueKey`'s rule of `@handijitcom/data`: `foldTurkish` drops every combining mark, where
+  `foldText` dropped only those of U+0300 to U+036F, so a code holding a mark of another script
+  (`"क़"`) now matches its letter without the mark. Every code of the tables finds what it found
+  before. `provinceByPlate` answers `undefined` for a plate code of
   the wrong type, where `getProvinceByCode` threw, so `listDistricts`, `findDistrict` and
   `isMetropolitanProvince` check the type themselves: still a `TypeError`, now naming the function
   called instead of `getProvinceByCode`. A table row whose code is not text is `foldTurkish`'s
@@ -35,8 +36,7 @@ signatures and results are 0.4.3's apart from the fixes below;
   `TABLES` still declares every table.
 - Every table is pinned by the SHA-256 of its rows again (`__tests__/support/tables.ts`), and the
   calendar is tested against the official holiday lists of 2022 to 2027, day for day.
-- The size budget of `build/index.mjs` is 44.0 kB gzip (43.67 kB measured): the contract key's
-  notes on the kept marks.
+- The size budget of `build/index.mjs` is 44.0 kB gzip (43.04 kB measured, over the old 43.0 kB).
 
 ### Fixed
 
