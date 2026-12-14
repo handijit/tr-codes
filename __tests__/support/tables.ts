@@ -53,7 +53,7 @@ const digestOf = (value: unknown): string =>
  */
 const TABLE_DIGESTS: Readonly<Record<string, string>> = {
   UNIT_CODES:
-    "94cf7f31f04d2bc53e8641acc85da63513390e709acf7965b6b16c6918bf2911",
+    "f0748765f3fb6f042940f266db6e04e36edd279391557d97dc72b9f55177c346",
   TAX_TYPES: "8c4e3217cba640a307c49afb93f9033456e38ddd9ec177ec737e85de96f03be1",
   TAX_EXEMPTION_REASONS:
     "baeb8cd452abc141b3f72e0a088b8afd234b4e15da4d93a2100dc8f04b619601",

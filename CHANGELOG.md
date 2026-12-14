@@ -7,6 +7,19 @@ version, `CODES_VERSION`, noted with each release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-15
+
+`CODES_VERSION` 2026.12.1.
+
+### Added
+
+- `UNIT_CODES`: the time units of UN/ECE Recommendation 20 that GİB's schematron accepts
+  (`UnitCodeList` of `UBL-TR_Codelist.xml`, e-Fatura Paketi 29, read 2026-12-15) and section 1.5
+  does not repeat: `HUR` (SAAT), `DAY` (GÜN), `MON` (AY), `ANN` (YIL), `MIN` (DAKİKA). A labour
+  line counted in hours is now a valid invoice line. The codes are checked against the
+  schematron; the names are the Turkish words of Recommendation 20's English names (the
+  schematron lists codes only).
+
 ## [1.0.0] - 2026-12-12
 
 First release under the `@handijitcom` scope: previously `@handijit/tr-codes` 0.4.3, unpublished.

@@ -96,7 +96,7 @@ describe("README", () => {
   });
 
   test("versioning the tables", () => {
-    expect(CODES_VERSION).toBe("2026.11.4");
+    expect(CODES_VERSION).toBe("2026.12.1");
     expect(compareCodesVersion("2026.11", CODES_VERSION)).toBeLessThan(0);
   });
 });

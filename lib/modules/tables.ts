@@ -34,7 +34,7 @@ const buildTables = (): readonly TableInfo[] =>
           constant: "UNIT_CODES",
           rows: UNIT_CODES.length,
           codeOrigin: "official",
-          sources: GIB,
+          sources: [...GIB, "gib-ubltr-schematron"],
         },
         {
           name: "trcodes_tax_type",

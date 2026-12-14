@@ -45,7 +45,7 @@ describe("TABLES", () => {
     expect(
       Object.fromEntries(TABLES.map((table) => [table.constant, table.rows]))
     ).toEqual({
-      UNIT_CODES: 39,
+      UNIT_CODES: 44,
       TAX_TYPES: 29,
       TAX_EXEMPTION_REASONS: 112,
       WITHHOLDINGS: 52,

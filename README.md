@@ -352,7 +352,7 @@ date the value is `null`, never an invented day.
 
 ## Versioning the tables
 
-`CODES_VERSION` (`"2026.11.4"`) names the state of the tables, as `YYYY.MM`, with `.N` for a
+`CODES_VERSION` (`"2026.12.1"`) names the state of the tables, as `YYYY.MM`, with `.N` for a
 second release in the same month. A program writes it into what it hands another computer (a
 sync package); the receiver compares it with its own using `compareCodesVersion(a, b)` (negative
 when `a` is older) and waits for an update when its tables are older. A new source version, a

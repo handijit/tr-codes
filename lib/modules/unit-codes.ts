@@ -5,7 +5,12 @@
 import { freezeRows } from "../helpers/freeze-rows.helper";
 import type { UnitCode } from "../types";
 
-/** UBL-TR Kod Listeleri 1.43, section 1.5: GİB's own unit codes, names as GİB writes them. */
+/**
+ * UBL-TR Kod Listeleri 1.43, section 1.5: GİB's own unit codes, names as GİB writes them; then
+ * the time units of UN/ECE Recommendation 20 that GİB's schematron accepts (`UnitCodeList` of
+ * UBL-TR_Codelist.xml), which section 1.5 does not repeat: their names are the Turkish words of
+ * Recommendation 20's (hour, day, month, year, minute), since the schematron lists codes only.
+ */
 const UNIT_CODES: readonly UnitCode[] = /* @__PURE__ */ freezeRows([
   { code: "B32", name: "KG-METRE KARE", validFrom: null, validTo: null },
   { code: "C62", name: "ADET(UNIT)", validFrom: null, validTo: null },
@@ -96,6 +101,11 @@ const UNIT_CODES: readonly UnitCode[] = /* @__PURE__ */ freezeRows([
   { code: "R9", name: "BİN METRE KÜP", validFrom: null, validTo: null },
   { code: "SET", name: "SET", validFrom: null, validTo: null },
   { code: "T3", name: "BİN ADET", validFrom: null, validTo: null },
+  { code: "HUR", name: "SAAT", validFrom: null, validTo: null },
+  { code: "DAY", name: "GÜN", validFrom: null, validTo: null },
+  { code: "MON", name: "AY", validFrom: null, validTo: null },
+  { code: "ANN", name: "YIL", validFrom: null, validTo: null },
+  { code: "MIN", name: "DAKİKA", validFrom: null, validTo: null },
 ]);
 
 export default UNIT_CODES;
