@@ -27,6 +27,8 @@ describe("WITHHOLDINGS", () => {
     expect(findCode(WITHHOLDINGS, "601")).toEqual({
       code: "601",
       name: "Yapim İşleri İle Bu İşlerle Birlikte İfa Edilen Mühendislik-Mimarlik Ve Etüt-Proje Hizmetleri",
+      title:
+        "Yapım işleri ve bu işlerle birlikte ifa edilen mühendislik, mimarlık ve etüt-proje hizmetleri",
       numerator: 4,
       denominator: 10,
       validFrom: null,
@@ -39,6 +41,14 @@ describe("WITHHOLDINGS", () => {
     expect(findCode(WITHHOLDINGS, "624")?.numerator).toBe(2);
     expect(findCode(WITHHOLDINGS, "825")?.name).toBe(
       "Demir-Çelik Ürünlerinin Teslimi [KDVGUT-(I/C-2.1.3.3.8)]"
+    );
+  });
+
+  test("should give each a readable title, one per name's meaning", () => {
+    for (const { code, title } of WITHHOLDINGS)
+      expect(title, code).toMatch(/^[A-ZÇĞİÖŞÜ][^[\]]+$/);
+    expect(findCode(WITHHOLDINGS, "602")?.title).toBe(
+      findCode(WITHHOLDINGS, "802")?.title
     );
   });
 

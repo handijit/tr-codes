@@ -7,6 +7,15 @@ version, `CODES_VERSION`, noted with each release.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-22
+
+`CODES_VERSION` 2026.12.3.
+
+### Added
+
+- `Withholding.title`: each withholding's name in correct Turkish for a person to choose from. `name`
+  stays GİB's own text word for word, with its spelling mistakes ("Yapim İşleri").
+
 ## [1.2.0] - 2026-12-22
 
 `CODES_VERSION` 2026.12.2.

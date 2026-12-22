@@ -53,8 +53,10 @@ type TaxExemptionReason = ReferenceRow & {
 };
 /** A VAT withholding (tevkifat) code and the share of the VAT it withholds. */
 type Withholding = ReferenceRow & {
-  /** GİB's name, word for word. */
+  /** GİB's name, word for word (its spelling mistakes too: "Yapim"). */
   readonly name: string;
+  /** The name as a person reads it in a list: correct Turkish, without GİB's article references. */
+  readonly title: string;
   /** Numerator of the withheld share: 9 in 9/10. */
   readonly numerator: number;
   /** Denominator of the withheld share: 10 in 9/10. */

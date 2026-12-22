@@ -72,6 +72,7 @@ const buildTables = (): readonly TableInfo[] =>
           columns: {
             code: "text",
             name: "text",
+            title: "text",
             numerator: "integer",
             denominator: "integer",
             ...VALIDITY,

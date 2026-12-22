@@ -1,5 +1,5 @@
 // Read from the official sources listed in `SOURCES` (lib/modules/sources.ts), as
-// docs/UPDATING.md describes. Every row matches its source word for word; a row changes only
+// docs/UPDATING.md describes. Every row matches its source word for word but `title`, which is this package's; a row changes only
 // together with its source.
 
 import { freezeRows } from "../helpers/freeze-rows.helper";
@@ -13,6 +13,8 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "601",
     name: "Yapim İşleri İle Bu İşlerle Birlikte İfa Edilen Mühendislik-Mimarlik Ve Etüt-Proje Hizmetleri",
+    title:
+      "Yapım işleri ve bu işlerle birlikte ifa edilen mühendislik, mimarlık ve etüt-proje hizmetleri",
     numerator: 4,
     denominator: 10,
     validFrom: null,
@@ -21,6 +23,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "602",
     name: "Etüt, Plan-Proje, Danişmanlik, Denetim Ve Benzeri Hizmetler",
+    title: "Etüt, plan-proje, danışmanlık, denetim ve benzeri hizmetler",
     numerator: 9,
     denominator: 10,
     validFrom: null,
@@ -29,6 +32,8 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "603",
     name: "Makine, Teçhizat, Demirbaş Ve Taşitlara Ait Tadil, Bakim Ve Onarim Hizmetleri",
+    title:
+      "Makine, teçhizat, demirbaş ve taşıtlara ait tadil, bakım ve onarım hizmetleri",
     numerator: 7,
     denominator: 10,
     validFrom: null,
@@ -37,6 +42,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "604",
     name: "Yemek Servis Hizmeti",
+    title: "Yemek servis hizmeti",
     numerator: 5,
     denominator: 10,
     validFrom: null,
@@ -45,6 +51,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "605",
     name: "Organizasyon Hizmeti",
+    title: "Organizasyon hizmeti",
     numerator: 5,
     denominator: 10,
     validFrom: null,
@@ -53,6 +60,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "606",
     name: "İşgücü Temin Hizmetleri",
+    title: "İşgücü temin hizmetleri",
     numerator: 9,
     denominator: 10,
     validFrom: null,
@@ -61,6 +69,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "607",
     name: "Özel Güvenlik Hizmeti",
+    title: "Özel güvenlik hizmeti",
     numerator: 9,
     denominator: 10,
     validFrom: null,
@@ -69,6 +78,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "608",
     name: "Yapi Denetim Hizmetleri",
+    title: "Yapı denetim hizmetleri",
     numerator: 9,
     denominator: 10,
     validFrom: null,
@@ -77,6 +87,8 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "609",
     name: "Fason Olarak Yaptirilan Tekstil Ve Konfeksiyon İşleri, Çanta Ve Ayakkabi Dikim İşleri Ve Bu İşlere Aracilik Hizmetleri",
+    title:
+      "Fason tekstil ve konfeksiyon, çanta ve ayakkabı dikim işleri ve aracılık hizmetleri",
     numerator: 7,
     denominator: 10,
     validFrom: null,
@@ -85,6 +97,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "610",
     name: "Turistik Mağazalara Verilen Müşteri Bulma / Götürme Hizmetleri",
+    title: "Turistik mağazalara müşteri bulma ve götürme hizmetleri",
     numerator: 9,
     denominator: 10,
     validFrom: null,
@@ -93,6 +106,8 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "611",
     name: "Spor Kulüplerinin Yayin, Reklâm Ve İsim Hakki Gelirlerine Konu İşlemleri",
+    title:
+      "Spor kulüplerinin yayın, reklam ve isim hakkı gelirlerine konu işlemleri",
     numerator: 9,
     denominator: 10,
     validFrom: null,
@@ -101,6 +116,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "612",
     name: "Temizlik Hizmeti",
+    title: "Temizlik hizmeti",
     numerator: 9,
     denominator: 10,
     validFrom: null,
@@ -109,6 +125,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "613",
     name: "Çevre Ve Bahçe Bakim Hizmetleri",
+    title: "Çevre ve bahçe bakım hizmetleri",
     numerator: 9,
     denominator: 10,
     validFrom: null,
@@ -117,6 +134,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "614",
     name: "Servis Taşimaciliği Hizmeti",
+    title: "Servis taşımacılığı hizmeti",
     numerator: 5,
     denominator: 10,
     validFrom: null,
@@ -125,6 +143,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "615",
     name: "Her Türlü Baski Ve Basim Hizmetleri",
+    title: "Her türlü baskı ve basım hizmetleri",
     numerator: 7,
     denominator: 10,
     validFrom: null,
@@ -133,6 +152,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "616",
     name: "Diğer Hizmetler [Kdvgut-(I/C-2.1.3.2.13)]",
+    title: "Diğer hizmetler",
     numerator: 5,
     denominator: 10,
     validFrom: null,
@@ -141,6 +161,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "617",
     name: "Hurda Metalden Elde Edilen Külçe Teslimleri",
+    title: "Hurda metalden elde edilen külçe teslimleri",
     numerator: 7,
     denominator: 10,
     validFrom: null,
@@ -149,6 +170,8 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "618",
     name: "Hurda Metalden Elde Edilenler Dişindaki Bakir, Çinko Demir ; Çelik Alüminyum Ve Kurşun Külçe Teslimleri [Kdvgut-(I/C-2.1.3.3.1)]",
+    title:
+      "Hurda metal dışından elde edilen bakır, çinko, demir-çelik, alüminyum ve kurşun külçe teslimleri",
     numerator: 7,
     denominator: 10,
     validFrom: null,
@@ -157,6 +180,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "619",
     name: "Bakir, Çinko Ve Alüminyum Ürünlerinin Teslimi",
+    title: "Bakır, çinko ve alüminyum ürünlerinin teslimi",
     numerator: 7,
     denominator: 10,
     validFrom: null,
@@ -165,6 +189,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "620",
     name: "İstisnadan Vazgeçenlerin Hurda Ve Atik Teslimi",
+    title: "İstisnadan vazgeçenlerin hurda ve atık teslimi",
     numerator: 7,
     denominator: 10,
     validFrom: null,
@@ -173,6 +198,8 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "621",
     name: "Metal, Plastik, Lastik, Kauçuk, Kâğit Ve Cam Hurda Ve Atiklardan Elde Edilen Hammadde Teslimi",
+    title:
+      "Hurda ve atıklardan elde edilen hammadde teslimi (metal, plastik, lastik, kauçuk, kâğıt, cam)",
     numerator: 9,
     denominator: 10,
     validFrom: null,
@@ -181,6 +208,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "622",
     name: "Pamuk, Tiftik, Yün Ve Yapaği İle Ham Post Ve Deri Teslimleri",
+    title: "Pamuk, tiftik, yün ve yapağı ile ham post ve deri teslimleri",
     numerator: 9,
     denominator: 10,
     validFrom: null,
@@ -189,6 +217,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "623",
     name: "Ağaç Ve Orman Ürünleri Teslimi",
+    title: "Ağaç ve orman ürünleri teslimi",
     numerator: 5,
     denominator: 10,
     validFrom: null,
@@ -197,6 +226,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "624",
     name: "Yük Taşimaciliği Hizmeti [Kdvgut-(I/C-2.1.3.2.11)]",
+    title: "Yük taşımacılığı hizmeti",
     numerator: 2,
     denominator: 10,
     validFrom: null,
@@ -205,6 +235,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "625",
     name: "Ticari Reklam Hizmetleri [Kdvgut-(I/C-2.1.3.2.15)]",
+    title: "Ticari reklam hizmetleri",
     numerator: 3,
     denominator: 10,
     validFrom: null,
@@ -213,6 +244,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "626",
     name: "Diğer Teslimler [Kdvgut-(I/C-2.1.3.3.7.)]",
+    title: "Diğer teslimler",
     numerator: 2,
     denominator: 10,
     validFrom: null,
@@ -221,6 +253,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "627",
     name: "Demir-Çelik Ürünlerinin Teslimi [Kdvgut-(I/C-2.1.3.3.8)]",
+    title: "Demir-çelik ürünlerinin teslimi",
     numerator: 5,
     denominator: 10,
     validFrom: null,
@@ -229,6 +262,8 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "801",
     name: "Yapım İşleri ile Bu İşlerle Birlikte İfa Edilen Mühendislik-Mimarlık ve Etüt-Proje Hizmetleri[KDVGUT-(I/C-2.1.3.2.1)]",
+    title:
+      "Yapım işleri ve bu işlerle birlikte ifa edilen mühendislik, mimarlık ve etüt-proje hizmetleri",
     numerator: 10,
     denominator: 10,
     validFrom: null,
@@ -237,6 +272,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "802",
     name: "Etüt, Plan-Proje, Danışmanlık, Denetim ve Benzeri Hizmetler[KDVGUT-(I/C-2.1.3.2.2)]",
+    title: "Etüt, plan-proje, danışmanlık, denetim ve benzeri hizmetler",
     numerator: 10,
     denominator: 10,
     validFrom: null,
@@ -245,6 +281,8 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "803",
     name: "Makine, Teçhizat, Demirbaş ve Taşıtlara Ait Tadil, Bakım ve Onarım Hizmetleri[KDVGUT- (I/C-2.1.3.2.3)]",
+    title:
+      "Makine, teçhizat, demirbaş ve taşıtlara ait tadil, bakım ve onarım hizmetleri",
     numerator: 10,
     denominator: 10,
     validFrom: null,
@@ -253,6 +291,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "804",
     name: "Yemek Servis Hizmeti[KDVGUT-(I/C-2.1.3.2.4)]",
+    title: "Yemek servis hizmeti",
     numerator: 10,
     denominator: 10,
     validFrom: null,
@@ -261,6 +300,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "805",
     name: "Organizasyon Hizmeti[KDVGUT-(I/C-2.1.3.2.4)]",
+    title: "Organizasyon hizmeti",
     numerator: 10,
     denominator: 10,
     validFrom: null,
@@ -269,6 +309,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "806",
     name: "İşgücü Temin Hizmetleri[KDVGUT-(I/C-2.1.3.2.5)]",
+    title: "İşgücü temin hizmetleri",
     numerator: 10,
     denominator: 10,
     validFrom: null,
@@ -277,6 +318,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "807",
     name: "Özel Güvenlik Hizmeti[KDVGUT-(I/C-2.1.3.2.5)]",
+    title: "Özel güvenlik hizmeti",
     numerator: 10,
     denominator: 10,
     validFrom: null,
@@ -285,6 +327,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "808",
     name: "Yapı Denetim Hizmetleri[KDVGUT-(I/C-2.1.3.2.6)]",
+    title: "Yapı denetim hizmetleri",
     numerator: 10,
     denominator: 10,
     validFrom: null,
@@ -293,6 +336,8 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "809",
     name: "Fason Olarak Yaptırılan Tekstil ve Konfeksiyon İşleri, Çanta ve Ayakkabı Dikim İşleri ve Bu İşlere Aracılık Hizmetleri[KDVGUT-(I/C-2.1.3.2.7)]",
+    title:
+      "Fason tekstil ve konfeksiyon, çanta ve ayakkabı dikim işleri ve aracılık hizmetleri",
     numerator: 10,
     denominator: 10,
     validFrom: null,
@@ -301,6 +346,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "810",
     name: "Turistik Mağazalara Verilen Müşteri Bulma/ Götürme Hizmetleri[KDVGUT-(I/C-2.1.3.2.8)]",
+    title: "Turistik mağazalara müşteri bulma ve götürme hizmetleri",
     numerator: 10,
     denominator: 10,
     validFrom: null,
@@ -309,6 +355,8 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "811",
     name: "Spor Kulüplerinin Yayın, Reklâm ve İsim Hakkı Gelirlerine Konu İşlemleri[KDVGUT-(I/C-2.1.3.2.9)]",
+    title:
+      "Spor kulüplerinin yayın, reklam ve isim hakkı gelirlerine konu işlemleri",
     numerator: 10,
     denominator: 10,
     validFrom: null,
@@ -317,6 +365,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "812",
     name: "Temizlik Hizmeti[KDVGUT-(I/C-2.1.3.2.10)]",
+    title: "Temizlik hizmeti",
     numerator: 10,
     denominator: 10,
     validFrom: null,
@@ -325,6 +374,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "813",
     name: "Çevre ve Bahçe Bakım Hizmetleri[KDVGUT-(I/C-2.1.3.2.10)]",
+    title: "Çevre ve bahçe bakım hizmetleri",
     numerator: 10,
     denominator: 10,
     validFrom: null,
@@ -333,6 +383,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "814",
     name: "Servis Taşımacılığı Hizmeti[KDVGUT-(I/C-2.1.3.2.11)]",
+    title: "Servis taşımacılığı hizmeti",
     numerator: 10,
     denominator: 10,
     validFrom: null,
@@ -341,6 +392,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "815",
     name: "Her Türlü Baskı ve Basım Hizmetleri[KDVGUT-(I/C-2.1.3.2.12)]",
+    title: "Her türlü baskı ve basım hizmetleri",
     numerator: 10,
     denominator: 10,
     validFrom: null,
@@ -349,6 +401,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "816",
     name: "Hurda Metalden Elde Edilen Külçe Teslimleri[KDVGUT-(I/C-2.1.3.3.1)]",
+    title: "Hurda metalden elde edilen külçe teslimleri",
     numerator: 10,
     denominator: 10,
     validFrom: null,
@@ -357,6 +410,8 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "817",
     name: "Hurda Metalden Elde Edilenler Dışındaki Bakır, Çinko, Demir Çelik, Alüminyum ve Kurşun Külçe Teslimi [KDVGUT-(I/C-2.1.3.3.1)]",
+    title:
+      "Hurda metal dışından elde edilen bakır, çinko, demir-çelik, alüminyum ve kurşun külçe teslimleri",
     numerator: 10,
     denominator: 10,
     validFrom: null,
@@ -365,6 +420,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "818",
     name: "Bakır, Çinko, Alüminyum ve Kurşun Ürünlerinin Teslimi[KDVGUT-(I/C-2.1.3.3.2)]",
+    title: "Bakır, çinko, alüminyum ve kurşun ürünlerinin teslimi",
     numerator: 10,
     denominator: 10,
     validFrom: null,
@@ -373,6 +429,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "819",
     name: "İstisnadan Vazgeçenlerin Hurda ve Atık Teslimi[KDVGUT-(I/C-2.1.3.3.3)]",
+    title: "İstisnadan vazgeçenlerin hurda ve atık teslimi",
     numerator: 10,
     denominator: 10,
     validFrom: null,
@@ -381,6 +438,8 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "820",
     name: "Metal, Plastik, Lastik, Kauçuk, Kâğıt ve Cam Hurda ve Atıklardan Elde Edilen Hammadde Teslimi[KDVGUT-(I/C-2.1.3.3.4)]",
+    title:
+      "Hurda ve atıklardan elde edilen hammadde teslimi (metal, plastik, lastik, kauçuk, kâğıt, cam)",
     numerator: 10,
     denominator: 10,
     validFrom: null,
@@ -389,6 +448,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "821",
     name: "Pamuk, Tiftik, Yün ve Yapağı İle Ham Post ve Deri Teslimleri[KDVGUT-(I/C-2.1.3.3.5)]",
+    title: "Pamuk, tiftik, yün ve yapağı ile ham post ve deri teslimleri",
     numerator: 10,
     denominator: 10,
     validFrom: null,
@@ -397,6 +457,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "822",
     name: "Ağaç ve Orman Ürünleri Teslimi[KDVGUT-(I/C-2.1.3.3.6)]",
+    title: "Ağaç ve orman ürünleri teslimi",
     numerator: 10,
     denominator: 10,
     validFrom: null,
@@ -405,6 +466,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "823",
     name: "Yük Taşımacılığı Hizmeti [KDVGUT-(I/C-2.1.3.2.11)]",
+    title: "Yük taşımacılığı hizmeti",
     numerator: 10,
     denominator: 10,
     validFrom: null,
@@ -413,6 +475,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "824",
     name: "Ticari Reklam Hizmetleri [KDVGUT-(I/C-2.1.3.2.15)]",
+    title: "Ticari reklam hizmetleri",
     numerator: 10,
     denominator: 10,
     validFrom: null,
@@ -421,6 +484,7 @@ const WITHHOLDINGS: readonly Withholding[] = /* @__PURE__ */ freezeRows([
   {
     code: "825",
     name: "Demir-Çelik Ürünlerinin Teslimi [KDVGUT-(I/C-2.1.3.3.8)]",
+    title: "Demir-çelik ürünlerinin teslimi",
     numerator: 10,
     denominator: 10,
     validFrom: null,
