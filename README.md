@@ -394,7 +394,7 @@ Measured by `npm run size` on the unminified builds (Node 26):
 | `build/index.mjs` | 226.38 kB | 45.47 kB | 36.55 kB |
 | `build/index.cjs` | 227.45 kB | 45.63 kB | 36.71 kB |
 
-The tables are most of it; the gzip budget is 46 kB for `build/index.mjs`, and `npm run verify`
+The tables are most of it; the gzip budget is 48 kB for `build/index.mjs`, and `npm run verify`
 fails past it. Every table is a pure constant and the package declares `"sideEffects": false`, so
 a bundler drops the tables a program does not import.
 
