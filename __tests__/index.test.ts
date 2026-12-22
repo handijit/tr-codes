@@ -40,6 +40,7 @@ const EXPECTED_TABLES = [
   "SCENARIOS",
   "SOURCES",
   "STATUTORY_DEADLINES",
+  "STATUTORY_LIMITS",
   "TABLES",
   "TAX_EXEMPTION_REASONS",
   "TAX_TYPES",
@@ -52,7 +53,7 @@ const EXPECTED_TABLES = [
 const EXPECTED_VALUES = ["CODES_VERSION", "HOLIDAY_COVERAGE"] as const;
 
 describe("public entry point", () => {
-  test("should expose exactly the surface of @handijit/tr-codes 0.4.3", () => {
+  test("should expose exactly the documented surface", () => {
     expect(Object.keys(api).sort()).toEqual(
       [...EXPECTED_FUNCTIONS, ...EXPECTED_TABLES, ...EXPECTED_VALUES].sort()
     );
@@ -86,8 +87,8 @@ describe("public entry point", () => {
     expect(
       api.eLedgerDeadline("2026-02", { taxpayer: "corporate" }).lastDay
     ).toBe("2026-06-15");
-    expect(api.TABLES).toHaveLength(17);
-    expect(api.CODES_VERSION).toBe("2026.12.1");
+    expect(api.TABLES).toHaveLength(18);
+    expect(api.CODES_VERSION).toBe("2026.12.2");
     expect(api.HOLIDAY_COVERAGE.to).toBe("2035-12-31");
   });
 });

@@ -5,7 +5,7 @@ import { brotliCompressSync, gzipSync } from "node:zlib";
 // comments (the consumer's bundler minifies). The tables are most of it, so the budget sits just
 // above them: a bundled peer or a table grown by mistake goes over it.
 const BUDGETS = {
-  "build/index.mjs": 44_000,
+  "build/index.mjs": 46_000,
 };
 const OUTPUTS = [
   ...Object.keys(BUDGETS),

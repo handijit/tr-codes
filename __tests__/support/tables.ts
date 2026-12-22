@@ -13,6 +13,7 @@ import RELIGIOUS_HOLIDAY_DATES from "../../lib/modules/religious-holiday-dates";
 import RELIGIOUS_HOLIDAY_RULES from "../../lib/modules/religious-holiday-rules";
 import SCENARIOS from "../../lib/modules/scenarios";
 import STATUTORY_DEADLINES from "../../lib/modules/statutory-deadlines";
+import STATUTORY_LIMITS from "../../lib/modules/statutory-limits";
 import TAX_EXEMPTION_REASONS from "../../lib/modules/tax-exemption-reasons";
 import TAX_TYPES from "../../lib/modules/tax-types";
 import TRANSPORT_MODES from "../../lib/modules/transport-modes";
@@ -40,6 +41,7 @@ const TABLE_ROWS: Readonly<Record<string, readonly ReferenceRow[]>> = {
   RELIGIOUS_HOLIDAY_DATES,
   SCENARIOS,
   STATUTORY_DEADLINES,
+  STATUTORY_LIMITS,
 };
 
 /** The SHA-256 of a value's JSON: every field of every row, in order. */
@@ -81,11 +83,13 @@ const TABLE_DIGESTS: Readonly<Record<string, string>> = {
   SCENARIOS: "059f1f7885eb56276785cc3c420a2239b9f5581fe6b9465e9017843236371e67",
   STATUTORY_DEADLINES:
     "aa0aa42ccdd90129690cef6909f24212df996427d08cf95efae37c688a443fa4",
+  STATUTORY_LIMITS:
+    "6cdd318615d408737f6d8bc75ee0f7014992a9384dd6242e67ee3940c7c2b172",
 };
 
 /** The digest of `SOURCES` as released. */
 const SOURCES_DIGEST =
-  "85b7c23843b3f0d8e3e61e87adc9caccf76726d9875002afd6e191cd331d3f21";
+  "162d5715b9fd7272729f9fe8bc022d88f6b5bb780573f396d1ea90826c319580";
 
 /** A calendar day, `YYYY-MM-DD`. */
 const CALENDAR_DAY = /^\d{4}-\d{2}-\d{2}$/;

@@ -4,6 +4,8 @@ import { freezeRows } from "../helpers/freeze-rows.helper";
 const RETRIEVED = "2026-11-12";
 // The sources of the scenarios and the statutory deadlines (0.4.2).
 const RETRIEVED_DEADLINES = "2026-11-14";
+// The sources of the statutory limits (1.2.0).
+const RETRIEVED_LIMITS = "2026-12-22";
 const EDEFTER = "https://edefter.gov.tr/dosyalar/tebligler/";
 
 /**
@@ -224,7 +226,7 @@ const SOURCES: readonly Source[] = /* @__PURE__ */ freezeRows([
   {
     id: "law-213",
     title:
-      "213 sayılı Vergi Usul Kanunu (article 18: a period in days leaves out its first day; a last day on an official holiday moves to the next business day)",
+      "213 sayılı Vergi Usul Kanunu (article 18: a period in days leaves out its first day; a last day on an official holiday moves to the next business day; article 231/5: an invoice is issued within seven days)",
     publisher: "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
     version: "Consolidated text",
     published: "1961-01-10",
@@ -240,6 +242,46 @@ const SOURCES: readonly Source[] = /* @__PURE__ */ freezeRows([
     published: "2026-06-08",
     url: "https://edefter.gov.tr/dosyalar/duyurular/e-Defter_Beratlari_Uzatma_Sirkuleri-8.6.2026-VUK_202_Say%C4%B1l%C4%B1_Sirkuler.pdf",
     retrieved: RETRIEVED_DEADLINES,
+  },
+  {
+    id: "vuk-communique-588",
+    title:
+      "Vergi Usul Kanunu Genel Tebliği (Sıra No: 588) (Resmî Gazete 33124, 5th repeated issue: article 232's limit for 2026), read with the consolidated text of Law 213",
+    publisher: "Hazine ve Maliye Bakanlığı (Gelir İdaresi Başkanlığı)",
+    version: "Sıra No: 588",
+    published: "2025-12-31",
+    url: "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5-31.pdf",
+    retrieved: RETRIEVED_LIMITS,
+  },
+  {
+    id: "vuk-communique-509",
+    title:
+      "Vergi Usul Kanunu Genel Tebliği (Sıra No: 509), sections IV.1.4, IV.1.5 and IV.2.4.3 (amended by Sıra No: 535, 573 and 589)",
+    publisher: "Hazine ve Maliye Bakanlığı (Gelir İdaresi Başkanlığı)",
+    version: "Consolidated text of 2026, checked against Sıra No: 598",
+    published: "2019-10-19",
+    url: "https://cdn.gib.gov.tr/api/gibportal-file/file/getFile?objectKey=MEVZUAT_TEBLIGLER%2FUNIVERSAL%2F2026%2FMEVZUAT_TEBLIGLER_2026_VukTeb509_Guncel.pdf",
+    retrieved: RETRIEVED_LIMITS,
+  },
+  {
+    id: "law-6102",
+    title:
+      "6102 sayılı Türk Ticaret Kanunu (article 796: the periods a cheque is presented in; article 1534: in force on 1/7/2012)",
+    publisher: "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+    version: "Consolidated text",
+    published: "2011-02-14",
+    url: "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6102.pdf",
+    retrieved: RETRIEVED_LIMITS,
+  },
+  {
+    id: "tcmb-communique-2026-4",
+    title:
+      "Çek Defterlerinin Baskı Şekline ve Bankaların Hamile Ödemekle Yükümlü Olduğu Miktarın Belirlenmesine İlişkin Tebliğ (Sayı: 2010/2)'de Değişiklik Yapılmasına Dair Tebliğ (Sayı: 2026/4)",
+    publisher: "Türkiye Cumhuriyet Merkez Bankası",
+    version: "Sayı: 2026/4",
+    published: "2026-01-29",
+    url: "https://www.resmigazete.gov.tr/eskiler/2026/01/20260129-5.htm",
+    retrieved: RETRIEVED_LIMITS,
   },
 ]);
 

@@ -38,6 +38,7 @@ describe("TABLES", () => {
       "trcodes_religious_holiday_date",
       "trcodes_scenario",
       "trcodes_statutory_deadline",
+      "trcodes_statutory_limit",
     ]);
   });
 
@@ -62,6 +63,7 @@ describe("TABLES", () => {
       RELIGIOUS_HOLIDAY_DATES: 113,
       SCENARIOS: 16,
       STATUTORY_DEADLINES: 21,
+      STATUTORY_LIMITS: 12,
     });
     for (const table of TABLES) {
       expect(TABLE_ROWS[table.constant], table.constant).toHaveLength(
@@ -80,6 +82,7 @@ describe("TABLES", () => {
       FIXED_HOLIDAY_RULES: "package",
       RELIGIOUS_HOLIDAY_RULES: "package",
       STATUTORY_DEADLINES: "package",
+      STATUTORY_LIMITS: "package",
     });
     expect(
       TABLES.filter((table) => table.codeOrigin === "official")

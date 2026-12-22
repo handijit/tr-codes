@@ -57,6 +57,15 @@ After any change:
   its list of amending laws and their dates of entry into force.
 - An amendment becomes a new rule row or a `validTo` on the old one; never rewrite the past.
 
+## Limits: `STATUTORY_LIMITS`
+
+- Every December: the VUK Genel Tebliği of the year's amounts (Resmî Gazete, last repeated issue
+  of the year), line "MADDE 232 - Fatura kullanma mecburiyeti"; Mevzuat Bilgi Sistemi writes the
+  same amount in brackets into article 232 of Law 213. Add the new year's row; the old one stays.
+- Every January: TCMB's communiqué amending 2010/2 (its article 4 is the amount, its last articles
+  the day in force). Close the old row on the day before.
+- Any amendment of VUK Genel Tebliği Sıra No: 509: sections IV.1.4, IV.1.5 and IV.2.4.3.
+
 ## Diyanet: `RELIGIOUS_HOLIDAY_DATES`
 
 - Source: <https://vakithesaplama.diyanet.gov.tr/dini_gunler.php>, searched year by year for

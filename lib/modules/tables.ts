@@ -11,6 +11,7 @@ import RELIGIOUS_HOLIDAY_DATES from "./religious-holiday-dates";
 import RELIGIOUS_HOLIDAY_RULES from "./religious-holiday-rules";
 import SCENARIOS from "./scenarios";
 import STATUTORY_DEADLINES from "./statutory-deadlines";
+import STATUTORY_LIMITS from "./statutory-limits";
 import TAX_EXEMPTION_REASONS from "./tax-exemption-reasons";
 import TAX_TYPES from "./tax-types";
 import TRANSPORT_MODES from "./transport-modes";
@@ -266,6 +267,30 @@ const buildTables = (): readonly TableInfo[] =>
             "law-5520",
             "law-213",
             "gib-vuk-circular-202",
+          ],
+        },
+        {
+          name: "trcodes_statutory_limit",
+          class: "reference",
+          columns: {
+            code: "text",
+            name: "text",
+            subject: "text",
+            ledger: "text",
+            value: "integer",
+            unit: "text",
+            source: "text",
+            ...VALIDITY,
+          },
+          constant: "STATUTORY_LIMITS",
+          rows: STATUTORY_LIMITS.length,
+          codeOrigin: "package",
+          sources: [
+            "law-213",
+            "vuk-communique-588",
+            "vuk-communique-509",
+            "law-6102",
+            "tcmb-communique-2026-4",
           ],
         },
       ] satisfies TableInfo[]

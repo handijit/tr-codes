@@ -300,6 +300,42 @@ type StatutoryDeadline = ReferenceRow & {
   /** The `SOURCES` id the rule is read from. */
   readonly source: string;
 };
+/** What a statutory limit is about. */
+type StatutoryLimitSubject =
+  /** Days from the delivery within which the invoice is issued. */
+  | "invoice_issue"
+  /** The sale over which an invoice to a buyer who is not a taxpayer is mandatory. */
+  | "invoice_required"
+  /** The fiscal year's turnover from which the taxpayer moves to e-Fatura. */
+  | "e_invoice_turnover"
+  /** The total with taxes over which an invoice outside e-Fatura must be an e-Arşiv Fatura. */
+  | "e_archive_invoice"
+  /** The period a cheque is presented in, from the day after the date written on it. */
+  | "cheque_presentation"
+  /** What the bank pays at most for each leaf of a dishonoured cheque. */
+  | "cheque_bank_liability";
+/**
+ * One dated limit of invoices, e-documents or cheques: what it is about, whom it binds, its value
+ * and the span it is in force. A subject can have several rows on one day (the four presentation
+ * periods). A day with no row in force has no known limit: it is never the previous year's.
+ */
+type StatutoryLimit = ReferenceRow & {
+  /** The rule as a Turkish sentence for the screen. */
+  readonly name: string;
+  /** What the limit is about. */
+  readonly subject: StatutoryLimitSubject;
+  /**
+   * The books of the taxpayer it binds: the business account or the simple method (`"business"`,
+   * işletme hesabı, basit usul), the balance sheet (`"balance"`, bilanço esası), or null for all.
+   */
+  readonly ledger: "business" | "balance" | null;
+  /** The limit in `unit`; 0 kuruş means every amount. */
+  readonly value: number;
+  /** Money in kuruş, or a period in days or months. */
+  readonly unit: "kurus" | "day" | "month";
+  /** The `SOURCES` id the limit is read from. */
+  readonly source: string;
+};
 /** The options of an e-Defter berat deadline. */
 type ELedgerDeadlineOptions = {
   /** Income tax taxpayer or any other. */
@@ -406,6 +442,8 @@ export type {
   Source,
   StatutoryDeadline,
   StatutoryDeadlineSubject,
+  StatutoryLimit,
+  StatutoryLimitSubject,
   TableInfo,
   TaxExemptionGroup,
   TaxExemptionReason,

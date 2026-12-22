@@ -36,6 +36,7 @@ import rollToBusinessDay from "./modules/roll-to-business-day";
 import SCENARIOS from "./modules/scenarios";
 import SOURCES from "./modules/sources";
 import STATUTORY_DEADLINES from "./modules/statutory-deadlines";
+import STATUTORY_LIMITS from "./modules/statutory-limits";
 import TABLES from "./modules/tables";
 import TAX_EXEMPTION_REASONS from "./modules/tax-exemption-reasons";
 import TAX_TYPES from "./modules/tax-types";
@@ -72,6 +73,8 @@ import type {
   Source,
   StatutoryDeadline,
   StatutoryDeadlineSubject,
+  StatutoryLimit,
+  StatutoryLimitSubject,
   TableInfo,
   TaxExemptionGroup,
   TaxExemptionReason,
@@ -118,6 +121,7 @@ export {
   SCENARIOS,
   SOURCES,
   STATUTORY_DEADLINES,
+  STATUTORY_LIMITS,
   TABLES,
   TAX_EXEMPTION_REASONS,
   TAX_TYPES,
@@ -156,6 +160,8 @@ export type {
   Source,
   StatutoryDeadline,
   StatutoryDeadlineSubject,
+  StatutoryLimit,
+  StatutoryLimitSubject,
   TableInfo,
   TaxExemptionGroup,
   TaxExemptionReason,

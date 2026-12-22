@@ -7,6 +7,20 @@ version, `CODES_VERSION`, noted with each release.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-22
+
+`CODES_VERSION` 2026.12.2.
+
+### Added
+
+- `STATUTORY_LIMITS` (`trcodes_statutory_limit`, types `StatutoryLimit`,
+  `StatutoryLimitSubject`): the dated limits of invoices, e-documents and cheques, each read from
+  the official text: the seven days to issue an invoice (Law 213 article 231/5), the sale that
+  needs an invoice in 2026 (12.000 TL, VUK Sıra No: 588), the e-Fatura turnover (3 million TL) and
+  the e-Arşiv Fatura totals by kind of books (Sıra No: 509 as amended by 589), the cheque
+  presentation periods (Law 6102 article 796) and the bank's liability per cheque (16.350 TL from
+  2026-01-30, TCMB 2026/4). Four sources are new.
+
 ## [1.1.0] - 2026-12-15
 
 `CODES_VERSION` 2026.12.1.

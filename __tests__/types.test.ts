@@ -17,6 +17,7 @@ import type {
   ReferenceRow,
   Scenario,
   StatutoryDeadline,
+  StatutoryLimit,
   TableInfo,
   UnitCode,
   Validity,
@@ -37,6 +38,7 @@ import {
   rollToBusinessDay,
   SCENARIOS,
   STATUTORY_DEADLINES,
+  STATUTORY_LIMITS,
   TABLES,
   UNIT_CODES,
   WITHHOLDING_SHARES,
@@ -52,6 +54,7 @@ describe("type surface", () => {
     expectTypeOf(STATUTORY_DEADLINES).toEqualTypeOf<
       readonly StatutoryDeadline[]
     >();
+    expectTypeOf(STATUTORY_LIMITS).toEqualTypeOf<readonly StatutoryLimit[]>();
     expectTypeOf(WITHHOLDING_SHARES).toEqualTypeOf<
       readonly AcceptedWithholdingShare[]
     >();

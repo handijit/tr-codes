@@ -15,7 +15,7 @@ currencies with their minor units (and the gram of fine gold, `HAS-G`), the 973 
 every province, and the public-holiday calendar of Law 2429 with Diyanet's feast days, with
 business-day arithmetic on top, and the dated statutory deadlines of the bookkeeping programs: the
 commercial invoice's eight-day response period and the e-Defter berat upload deadlines of every
-version since 2019.
+version since 2019; and the dated limits of invoices, e-documents and cheques.
 
 - **Sourced, never guessed.** Every table names its document, version, publication date and
   address (`SOURCES`, `TABLES`); a table no official source could fill is left out and listed
@@ -29,8 +29,8 @@ version since 2019.
   its own).
 - **Reference tables.** Every row has a `code`, `validFrom` and `validTo`; `TABLES` declares
   each table with its class and columns.
-- **257 tests, 100 % coverage** of statements, branches, functions and lines.
-- **Size**: 43.67 kB gzip (unminified ESM, all tables); each table is its own pure constant, so a
+- **262 tests, 100 % coverage** of statements, branches, functions and lines.
+- **Size**: 45.47 kB gzip (unminified ESM, all tables); each table is its own pure constant, so a
   bundler drops the ones a program does not import.
 
 ## Table of contents
@@ -92,25 +92,26 @@ source numbers its rows the code is the source's own; where it does not, `TABLES
 says so and the code is built as the last column below says. Names are the source's, word for
 word, typos and capitals included.
 
-| Constant                  | Rows | What                                                                                                       | Source                                                                                                                    | Code                                               |
-| ------------------------- | ---- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| `UNIT_CODES`              | 39   | Unit codes (`unitCode`), section 1.5                                                                       | GİB, UBL-TR Kod Listeleri 1.43 (27.07.2026)                                                                               | GİB's                                              |
-| `TAX_TYPES`               | 29   | Tax codes (`TaxTypeCode`), section 1.9                                                                     | same                                                                                                                      | GİB's                                              |
-| `TAX_EXEMPTION_REASONS`   | 112  | Every list of section 1.8 (`TaxExemptionReasonCode`), tagged by `group`, with GİB's footnotes              | same                                                                                                                      | GİB's                                              |
-| `WITHHOLDINGS`            | 52   | Withholding codes and shares (`numerator` / `denominator`), section 1.9                                    | same                                                                                                                      | GİB's                                              |
-| `WITHHOLDING_SHARES`      | 64   | Withholding code and share pairs the schematron accepts (`WithholdingTaxTypeWithPercent`)                  | GİB, e-Fatura package, `schematron/UBL-TR_Codelist.xml` (2026-08-21)                                                      | GİB's value: code and percent, `"60130"`           |
-| `TRANSPORT_MODES`         | 8    | Transport modes, section 1.10                                                                              | same                                                                                                                      | GİB's                                              |
-| `PACKAGING_TYPES`         | 27   | Package kinds, section 1.13                                                                                | same                                                                                                                      | GİB's                                              |
-| `INCOTERMS`               | 15   | Delivery terms, section 1.14                                                                               | same                                                                                                                      | GİB's                                              |
-| `COUNTRIES`               | 254  | Country codes (`IdentificationCode`), section 1.2: ISO 3166-1 alpha-2 and GİB's few others                 | GİB, e-Fatura package, `schematron/UBL-TR_Codelist.xml` (2026-08-21); names from UN M49 (English)                         | GİB's                                              |
-| `PAYMENT_MEANS_CODES`     | 75   | Payment means codes (`PaymentMeansCode`, UN/EDIFACT 4461), section 1.6; codes only                         | GİB, e-Fatura package, `schematron/UBL-TR_Codelist.xml` (2026-08-21)                                                      | GİB's                                              |
-| `CURRENCIES`              | 179  | ISO 4217 codes with numeric code, minor unit and fund flag; Turkish names; `HAS-G`                         | ISO 4217 List One (SIX, published 2026-09-17); TCMB bulletin 2026/212 (11.11.2026); Law 5083 for the lira                 | ISO's (`HAS-G` the programs')                      |
-| `DISTRICTS`               | 973  | Districts per province (plate code), the central district (`MERKEZ`) of 51 provinces included              | Ministry of the Interior, Mülki İdare Bölümleri Envanteri, read 2026-11-12                                                | Plate code and name: `"02-MERKEZ"`                 |
-| `FIXED_HOLIDAY_RULES`     | 8    | The holidays Law 2429 fixes to a day of the year and the span each rule is in force                        | Law 2429, consolidated text (Mevzuat Bilgi Sistemi)                                                                       | The package's name: `"republic"`                   |
-| `RELIGIOUS_HOLIDAY_RULES` | 2    | Ramazan and Kurban Bayramı: their length and the span the rule is in force                                 | same                                                                                                                      | The package's name: `"ramazan"`                    |
-| `RELIGIOUS_HOLIDAY_DATES` | 113  | First day of every Ramazan and Kurban Bayramı, 1981 to 2035                                                | Diyanet, "1900-2035 Dini Günler"                                                                                          | Feast and first day: `"kurban-2027-05-16"`         |
-| `SCENARIOS`               | 16   | Scenarios (`ProfileID`), section 2.2, with GİB's description and the document (invoice or despatch advice) | GİB, UBL-TR Kod Listeleri 1.43 (27.07.2026)                                                                               | GİB's                                              |
-| `STATUTORY_DEADLINES`     | 21   | The commercial invoice's response period; the e-Defter berat deadlines of Sıra No: 3, 4, 5 and 6           | GİB e-Fatura integration guide 1.10; Elektronik Defter Genel Tebliği (Sıra No: 1) and its amendments; Laws 193, 5520, 213 | The package's name: `"eledger-s5-corporate-month"` |
+| Constant                  | Rows | What                                                                                                                                                                     | Source                                                                                                                    | Code                                               |
+| ------------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `UNIT_CODES`              | 39   | Unit codes (`unitCode`), section 1.5                                                                                                                                     | GİB, UBL-TR Kod Listeleri 1.43 (27.07.2026)                                                                               | GİB's                                              |
+| `TAX_TYPES`               | 29   | Tax codes (`TaxTypeCode`), section 1.9                                                                                                                                   | same                                                                                                                      | GİB's                                              |
+| `TAX_EXEMPTION_REASONS`   | 112  | Every list of section 1.8 (`TaxExemptionReasonCode`), tagged by `group`, with GİB's footnotes                                                                            | same                                                                                                                      | GİB's                                              |
+| `WITHHOLDINGS`            | 52   | Withholding codes and shares (`numerator` / `denominator`), section 1.9                                                                                                  | same                                                                                                                      | GİB's                                              |
+| `WITHHOLDING_SHARES`      | 64   | Withholding code and share pairs the schematron accepts (`WithholdingTaxTypeWithPercent`)                                                                                | GİB, e-Fatura package, `schematron/UBL-TR_Codelist.xml` (2026-08-21)                                                      | GİB's value: code and percent, `"60130"`           |
+| `TRANSPORT_MODES`         | 8    | Transport modes, section 1.10                                                                                                                                            | same                                                                                                                      | GİB's                                              |
+| `PACKAGING_TYPES`         | 27   | Package kinds, section 1.13                                                                                                                                              | same                                                                                                                      | GİB's                                              |
+| `INCOTERMS`               | 15   | Delivery terms, section 1.14                                                                                                                                             | same                                                                                                                      | GİB's                                              |
+| `COUNTRIES`               | 254  | Country codes (`IdentificationCode`), section 1.2: ISO 3166-1 alpha-2 and GİB's few others                                                                               | GİB, e-Fatura package, `schematron/UBL-TR_Codelist.xml` (2026-08-21); names from UN M49 (English)                         | GİB's                                              |
+| `PAYMENT_MEANS_CODES`     | 75   | Payment means codes (`PaymentMeansCode`, UN/EDIFACT 4461), section 1.6; codes only                                                                                       | GİB, e-Fatura package, `schematron/UBL-TR_Codelist.xml` (2026-08-21)                                                      | GİB's                                              |
+| `CURRENCIES`              | 179  | ISO 4217 codes with numeric code, minor unit and fund flag; Turkish names; `HAS-G`                                                                                       | ISO 4217 List One (SIX, published 2026-09-17); TCMB bulletin 2026/212 (11.11.2026); Law 5083 for the lira                 | ISO's (`HAS-G` the programs')                      |
+| `DISTRICTS`               | 973  | Districts per province (plate code), the central district (`MERKEZ`) of 51 provinces included                                                                            | Ministry of the Interior, Mülki İdare Bölümleri Envanteri, read 2026-11-12                                                | Plate code and name: `"02-MERKEZ"`                 |
+| `FIXED_HOLIDAY_RULES`     | 8    | The holidays Law 2429 fixes to a day of the year and the span each rule is in force                                                                                      | Law 2429, consolidated text (Mevzuat Bilgi Sistemi)                                                                       | The package's name: `"republic"`                   |
+| `RELIGIOUS_HOLIDAY_RULES` | 2    | Ramazan and Kurban Bayramı: their length and the span the rule is in force                                                                                               | same                                                                                                                      | The package's name: `"ramazan"`                    |
+| `RELIGIOUS_HOLIDAY_DATES` | 113  | First day of every Ramazan and Kurban Bayramı, 1981 to 2035                                                                                                              | Diyanet, "1900-2035 Dini Günler"                                                                                          | Feast and first day: `"kurban-2027-05-16"`         |
+| `SCENARIOS`               | 16   | Scenarios (`ProfileID`), section 2.2, with GİB's description and the document (invoice or despatch advice)                                                               | GİB, UBL-TR Kod Listeleri 1.43 (27.07.2026)                                                                               | GİB's                                              |
+| `STATUTORY_DEADLINES`     | 21   | The commercial invoice's response period; the e-Defter berat deadlines of Sıra No: 3, 4, 5 and 6                                                                         | GİB e-Fatura integration guide 1.10; Elektronik Defter Genel Tebliği (Sıra No: 1) and its amendments; Laws 193, 5520, 213 | The package's name: `"eledger-s5-corporate-month"` |
+| `STATUTORY_LIMITS`        | 12   | Days to issue an invoice, the sale that needs one, the e-Fatura turnover, the e-Arşiv Fatura totals, the cheque presentation periods and the bank's liability per cheque | Laws 213 and 6102; VUK Genel Tebliği Sıra No: 509 and 588; TCMB communiqué 2026/4                                         | The package's name: `"cheque-same-place"`          |
 
 The addresses:
 
@@ -144,6 +145,12 @@ The addresses:
   <https://www.mevzuat.gov.tr/mevzuatmetin/1.4.213.pdf>
 - GİB VUK circular 202 (VUK-202/2026-8, a berat deadline on a Sunday moved to the Monday):
   <https://edefter.gov.tr/dosyalar/duyurular/e-Defter_Beratlari_Uzatma_Sirkuleri-8.6.2026-VUK_202_Say%C4%B1l%C4%B1_Sirkuler.pdf>
+- VUK Genel Tebliği Sıra No: 588 (the invoice limit of 2026):
+  <https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5-31.pdf>; Sıra No: 509, consolidated
+  (sections IV.1.4, IV.1.5, IV.2.4.3): the address is in `SOURCES`
+- Law 6102 (article 796): <https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6102.pdf>
+- TCMB communiqué 2026/4 (the bank's liability per cheque):
+  <https://www.resmigazete.gov.tr/eskiler/2026/01/20260129-5.htm>
 
 `SOURCES` carries the same list in code, with the version read and the day it was read.
 
@@ -280,6 +287,11 @@ isBusinessDay("2027-03-13", { weekend: [0] }); // true: a shop that opens on Sat
   article 3; paragraph 3.2.6 of the consolidated text: "envanter defterini ihtiyari bir şekilde
   e-Defter olarak tutabilirler") until a GİB announcement on edefter.gov.tr makes it mandatory for
   a taxpayer, so pass `true` only for a taxpayer who keeps it so.
+- `STATUTORY_LIMITS` → the dated limits as `{ code, name, subject, ledger, value, unit, source }`:
+  `value` in kuruş (0 is every amount), days or months. Read the rows in force on the document's
+  day with `isInForce`; `ledger` is `"business"` (işletme hesabı, basit usul), `"balance"`
+  (bilanço) or null for every taxpayer. A subject with no row on a day has no known limit: the
+  invoice limit is set anew every year and its row ends with the year.
 - `SCENARIOS` → GİB's scenarios as `{ code, description, document }`, `document` being
   `"invoice"` or `"despatch"`: the codes a rule set's default scenario is checked against.
 
@@ -352,7 +364,7 @@ date the value is `null`, never an invented day.
 
 ## Versioning the tables
 
-`CODES_VERSION` (`"2026.12.1"`) names the state of the tables, as `YYYY.MM`, with `.N` for a
+`CODES_VERSION` (`"2026.12.2"`) names the state of the tables, as `YYYY.MM`, with `.N` for a
 second release in the same month. A program writes it into what it hands another computer (a
 sync package); the receiver compares it with its own using `compareCodesVersion(a, b)` (negative
 when `a` is older) and waits for an update when its tables are older. A new source version, a
@@ -379,10 +391,10 @@ Measured by `npm run size` on the unminified builds (Node 26):
 
 | File              | Raw       | Gzip     | Brotli   |
 | ----------------- | --------- | -------- | -------- |
-| `build/index.mjs` | 218.40 kB | 43.67 kB | 35.00 kB |
-| `build/index.cjs` | 219.44 kB | 43.84 kB | 35.12 kB |
+| `build/index.mjs` | 226.38 kB | 45.47 kB | 36.55 kB |
+| `build/index.cjs` | 227.45 kB | 45.63 kB | 36.71 kB |
 
-The tables are most of it; the gzip budget is 44 kB for `build/index.mjs`, and `npm run verify`
+The tables are most of it; the gzip budget is 46 kB for `build/index.mjs`, and `npm run verify`
 fails past it. Every table is a pure constant and the package declares `"sideEffects": false`, so
 a bundler drops the tables a program does not import.
 
@@ -430,7 +442,7 @@ The ESLint, Prettier, TypeScript and Vitest settings come from
 [`@handijitcom/config`](https://github.com/handijit/config)'s library presets. CI runs the gate
 on Node 24 (the engines floor) and 26 (the Active LTS).
 
-The 257 tests run in Node; coverage must stay at 100 %. Each module has its own test file;
+The 262 tests run in Node; coverage must stay at 100 %. Each module has its own test file;
 `tables.test.ts` holds every table to its declaration, its unique codes, its validity and its
 SHA-256, `index.test.ts` pins the exports, `types.test.ts` the type surface, `regression.test.ts`
 the fixed bugs and `readme.test.ts` the examples of this README. `scripts/verify-build.mjs` checks

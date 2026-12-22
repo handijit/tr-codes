@@ -4,8 +4,8 @@ import SOURCES from "../lib/modules/sources";
 import { CALENDAR_DAY, digestOf, SOURCES_DIGEST } from "./support/tables";
 
 describe("SOURCES", () => {
-  test("should list 23 documents, each under its own id", () => {
-    expect(SOURCES).toHaveLength(23);
+  test("should list 27 documents, each under its own id", () => {
+    expect(SOURCES).toHaveLength(27);
     const ids = SOURCES.map((source) => source.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const id of ids) expect(id).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
