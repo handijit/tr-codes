@@ -44,12 +44,17 @@ const buildTables = (): readonly TableInfo[] =>
             code: "text",
             name: "text",
             short_name: "text",
+            title: "text",
             ...VALIDITY,
           },
           constant: "TAX_TYPES",
           rows: TAX_TYPES.length,
           codeOrigin: "official",
-          sources: GIB,
+          sources: [
+            ...GIB,
+            "gib-ubltr-schematron",
+            "gib-accommodation-tax-notice",
+          ],
         },
         {
           name: "trcodes_tax_exemption",

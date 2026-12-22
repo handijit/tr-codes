@@ -89,7 +89,7 @@ describe("public entry point", () => {
       api.eLedgerDeadline("2026-02", { taxpayer: "corporate" }).lastDay
     ).toBe("2026-06-15");
     expect(api.TABLES).toHaveLength(18);
-    expect(api.CODES_VERSION).toBe("2026.12.3");
+    expect(api.CODES_VERSION).toBe("2026.12.4");
     expect(api.HOLIDAY_COVERAGE.to).toBe("2035-12-31");
   });
 });

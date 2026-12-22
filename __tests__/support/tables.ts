@@ -56,7 +56,7 @@ const digestOf = (value: unknown): string =>
 const TABLE_DIGESTS: Readonly<Record<string, string>> = {
   UNIT_CODES:
     "f0748765f3fb6f042940f266db6e04e36edd279391557d97dc72b9f55177c346",
-  TAX_TYPES: "8c4e3217cba640a307c49afb93f9033456e38ddd9ec177ec737e85de96f03be1",
+  TAX_TYPES: "1f1969287f14843bae7518f69aa12a45ec35806568836238056ed5c4cc6d1b35",
   TAX_EXEMPTION_REASONS:
     "baeb8cd452abc141b3f72e0a088b8afd234b4e15da4d93a2100dc8f04b619601",
   WITHHOLDINGS:
@@ -89,7 +89,7 @@ const TABLE_DIGESTS: Readonly<Record<string, string>> = {
 
 /** The digest of `SOURCES` as released. */
 const SOURCES_DIGEST =
-  "162d5715b9fd7272729f9fe8bc022d88f6b5bb780573f396d1ea90826c319580";
+  "1a6efb69e78b8e4e2fbf8fb461fdd0a8b4d2044be988aaba5a6d17ef003d16d4";
 
 /** A calendar day, `YYYY-MM-DD`. */
 const CALENDAR_DAY = /^\d{4}-\d{2}-\d{2}$/;

@@ -95,7 +95,7 @@ word, typos and capitals included.
 | Constant                  | Rows | What                                                                                                                                                                     | Source                                                                                                                    | Code                                               |
 | ------------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
 | `UNIT_CODES`              | 39   | Unit codes (`unitCode`), section 1.5                                                                                                                                     | GİB, UBL-TR Kod Listeleri 1.43 (27.07.2026)                                                                               | GİB's                                              |
-| `TAX_TYPES`               | 29   | Tax codes (`TaxTypeCode`), section 1.9                                                                                                                                   | same                                                                                                                      | GİB's                                              |
+| `TAX_TYPES`               | 30   | Tax codes (`TaxTypeCode`) with a readable `title`, section 1.9; 0059 from GİB's notice of 28.12.2022                                                                     | same                                                                                                                      | GİB's                                              |
 | `TAX_EXEMPTION_REASONS`   | 112  | Every list of section 1.8 (`TaxExemptionReasonCode`), tagged by `group`, with GİB's footnotes                                                                            | same                                                                                                                      | GİB's                                              |
 | `WITHHOLDINGS`            | 52   | Withholding codes and shares (`numerator` / `denominator`), a readable `title`, section 1.9                                                                              | same                                                                                                                      | GİB's                                              |
 | `WITHHOLDING_SHARES`      | 64   | Withholding code and share pairs the schematron accepts (`WithholdingTaxTypeWithPercent`)                                                                                | GİB, e-Fatura package, `schematron/UBL-TR_Codelist.xml` (2026-08-21)                                                      | GİB's value: code and percent, `"60130"`           |
@@ -117,8 +117,10 @@ The addresses:
 
 - GİB UBL-TR guides (the code list is `KOD LİSTELERİ/UBL-TR Kod Listeleri - V 1.43.pdf` inside):
   <https://ebelge.gib.gov.tr/dosyalar/kilavuzlar/UBLTR_1.2.1_Kilavuzlar.zip>
-- GİB e-Fatura package (the lists are `CountryCodeList` and `PaymentMeansCodeTypeList` in
+- GİB e-Fatura package (the lists are `CountryCodeList`, `PaymentMeansCodeTypeList` and `TaxType` in
   `schematron/UBL-TR_Codelist.xml`): <https://ebelge.gib.gov.tr/dosyalar/kilavuzlar/e-FaturaPaketi%20(29).zip>
+- GİB's notice on the accommodation tax (code 0059):
+  <https://ebelge.gib.gov.tr/dosyalar/Konaklama_Vergisi_Duyurusu_28_12.pdf>
 - UN Statistics Division, M49 (a country's English name, matched on its ISO alpha-2 code; null
   where M49 lists no such code: `AN`, `TW`, `CTR`, `XK`, `ZZ`, `XZ`):
   <https://unstats.un.org/unsd/methodology/m49/overview/>
@@ -365,7 +367,7 @@ date the value is `null`, never an invented day.
 
 ## Versioning the tables
 
-`CODES_VERSION` (`"2026.12.3"`) names the state of the tables, as `YYYY.MM`, with `.N` for a
+`CODES_VERSION` (`"2026.12.4"`) names the state of the tables, as `YYYY.MM`, with `.N` for a
 second release in the same month. A program writes it into what it hands another computer (a
 sync package); the receiver compares it with its own using `compareCodesVersion(a, b)` (negative
 when `a` is older) and waits for an update when its tables are older. A new source version, a

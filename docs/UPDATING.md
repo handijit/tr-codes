@@ -28,6 +28,10 @@ After any change:
   and 555 in `note`; the `group` of each exemption list; withholding shares as numerator and
   denominator. The same number can be a withholding code and a special-base exemption code (801
   to 812): they are separate tables.
+- `TAX_TYPES` 0059 (accommodation tax) is not in the document. It comes from GİB's notice,
+  <https://ebelge.gib.gov.tr/dosyalar/Konaklama_Vergisi_Duyurusu_28_12.pdf>, and the `TaxType`
+  list of the e-Fatura package's `UBL-TR_Codelist.xml` takes it. That list also takes 9015, which
+  no document of GİB's names: it has no row until one does.
 
 ## ISO 4217: `CURRENCIES`
 

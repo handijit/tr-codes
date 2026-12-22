@@ -27,6 +27,8 @@ type TaxType = ReferenceRow & {
   readonly name: string;
   /** GİB's abbreviation: "KDV GERCEK". */
   readonly shortName: string;
+  /** The name as a person reads it on an invoice: "KDV", "Konaklama vergisi". */
+  readonly title: string;
 };
 /**
  * The list of section 1.8 of the UBL-TR code lists a `TaxExemptionReasonCode` comes from:

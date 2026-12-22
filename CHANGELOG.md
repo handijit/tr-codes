@@ -7,6 +7,18 @@ version, `CODES_VERSION`, noted with each release.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-22
+
+`CODES_VERSION` 2026.12.4.
+
+### Added
+
+- `TAX_TYPES` 0059, "Konaklama Vergisi", in force from 2023-01-01: GİB's notice of 2022-12-28 and
+  the `TaxType` list of the e-Fatura package (29). UBL-TR Kod Listeleri 1.43 does not list it. The
+  notice is a new source.
+- `TaxType.title`: each tax's name as a person reads it on an invoice ("KDV", "Konaklama vergisi",
+  "ÖTV (I sayılı liste)"). `name` and `shortName` stay GİB's own.
+
 ## [1.4.0] - 2026-12-22
 
 ### Added

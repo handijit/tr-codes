@@ -4,7 +4,7 @@ import { freezeRows } from "../helpers/freeze-rows.helper";
 const RETRIEVED = "2026-11-12";
 // The sources of the scenarios and the statutory deadlines (0.4.2).
 const RETRIEVED_DEADLINES = "2026-11-14";
-// The sources of the statutory limits (1.2.0).
+// The sources of the statutory limits (1.2.0) and of the accommodation tax (1.5.0).
 const RETRIEVED_LIMITS = "2026-12-22";
 const EDEFTER = "https://edefter.gov.tr/dosyalar/tebligler/";
 
@@ -26,13 +26,23 @@ const SOURCES: readonly Source[] = /* @__PURE__ */ freezeRows([
   {
     id: "gib-ubltr-schematron",
     title:
-      "e-Fatura Paketi (e-FaturaPaketi (29).zip, schematron/UBL-TR_Codelist.xml: CountryCodeList, PaymentMeansCodeTypeList, WithholdingTaxTypeWithPercent)",
+      "e-Fatura Paketi (e-FaturaPaketi (29).zip, schematron/UBL-TR_Codelist.xml: CountryCodeList, PaymentMeansCodeTypeList, TaxType, WithholdingTaxTypeWithPercent)",
     publisher: "Gelir İdaresi Başkanlığı",
     version:
       "Schematron History.txt 20260701, UBL-TR_Codelist.xml of 2026-08-21",
     published: null,
     url: "https://ebelge.gib.gov.tr/dosyalar/kilavuzlar/e-FaturaPaketi%20(29).zip",
     retrieved: RETRIEVED,
+  },
+  {
+    id: "gib-accommodation-tax-notice",
+    title:
+      "Konaklama Vergisi Duyurusu: the tax type code 0059 of the accommodation tax on e-Fatura and e-Arşiv invoices",
+    publisher: "Gelir İdaresi Başkanlığı",
+    version: "Notice of 2022-12-28",
+    published: "2022-12-28",
+    url: "https://ebelge.gib.gov.tr/dosyalar/Konaklama_Vergisi_Duyurusu_28_12.pdf",
+    retrieved: RETRIEVED_LIMITS,
   },
   {
     id: "un-m49",
