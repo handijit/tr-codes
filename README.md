@@ -196,6 +196,7 @@ could fill them; they wait for one rather than being guessed.
 - `getCurrency(code)` → the currency, found like `findCode`, or `null`.
 - `isCurrencyCode(value)` → whether a value is exactly a code of the table: the check a
   `currency` column is written against (no trimming, no case folding).
+- `currencyLabelOf(code)` → how a Turkish reader sees it: `TRY` "TL", `HAS-G` "g has", any other its code.
 - `minorUnitOf(code)` → the digits after the decimal point (TRY 2, JPY 0, KWD 3, `HAS-G` 3).
   Throws a `RangeError` for an unknown code or one ISO gives no minor unit (gold, SDR).
 

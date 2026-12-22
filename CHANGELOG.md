@@ -7,6 +7,12 @@ version, `CODES_VERSION`, noted with each release.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-22
+
+### Added
+
+- `currencyLabelOf(code)`: a currency as a Turkish reader sees it ("TL", "g has", else the code).
+
 ## [1.3.0] - 2026-12-22
 
 `CODES_VERSION` 2026.12.3.

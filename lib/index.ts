@@ -25,6 +25,7 @@ import type { Validity } from "./modules/is-in-force";
 import isMetropolitanProvince from "./modules/is-metropolitan-province";
 import listDistricts from "./modules/list-districts";
 import listHolidays from "./modules/list-holidays";
+import currencyLabelOf from "./modules/currency-label-of";
 import minorUnitOf from "./modules/minor-unit-of";
 import nextBusinessDay from "./modules/next-business-day";
 import PACKAGING_TYPES from "./modules/packaging-types";
@@ -110,6 +111,7 @@ export {
   isMetropolitanProvince,
   listDistricts,
   listHolidays,
+  currencyLabelOf,
   minorUnitOf,
   nextBusinessDay,
   PACKAGING_TYPES,

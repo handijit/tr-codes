@@ -20,6 +20,7 @@ const EXPECTED_FUNCTIONS = [
   "isMetropolitanProvince",
   "listDistricts",
   "listHolidays",
+  "currencyLabelOf",
   "minorUnitOf",
   "nextBusinessDay",
   "previousBusinessDay",
